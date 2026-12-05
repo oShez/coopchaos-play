@@ -61,7 +61,6 @@ body, canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callo
     companyName: "DefaultCompany",
     productName: "CoopChaos",
     productVersion: "1.0",
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2), // sharp enough, and phones stay at 60 fps
   }, function (p) { document.querySelector('#fill').style.width = Math.round(p * 100) + '%'; })
   .then(function () { document.querySelector('#loading').remove(); })
   .catch(function (e) { document.querySelector('#note').textContent = 'Could not start: ' + e; });
