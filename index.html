@@ -52,6 +52,10 @@ body, canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callo
     el.requestFullscreen({ navigationUI: 'hide' }).then(function () { return screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); }).catch(function () {});
     document.removeEventListener('pointerup', first);
   });
+  // Keep a phone's screen on while the game is open: a locked phone drops out of its room.
+  function awake() { if (phone && navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').catch(function () {}); }
+  document.addEventListener('pointerup', awake, { once: true });
+  document.addEventListener('visibilitychange', awake);
   createUnityInstance(document.querySelector('#game'), {
     dataUrl: "Build/Web.data.unityweb",
     frameworkUrl: "Build/Web.framework.js.unityweb",
